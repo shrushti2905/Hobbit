@@ -197,6 +197,46 @@ def edit(reminder_id):
     return render_template("edit_reminder.html", reminder=reminder)
 
 
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+
+        username = request.form["username"].strip()
+        password = request.form["password"].strip()
+        email = request.form["email"].strip()
+        mobile = request.form["mobile"].strip()
+
+        if not username or not password or not email or not mobile:
+            return render_template("register.html", error="All fields are required.")
+
+        if len(mobile) != 10 or not mobile.isdigit():
+            return render_template("register.html", error="Enter a valid 10-digit mobile number.")
+
+        db = connect_db()
+        cursor = db.cursor()
+
+        cursor.execute("SELECT user_id FROM users WHERE username=%s", (username,))
+        existing = cursor.fetchone()
+
+        if existing:
+            cursor.close()
+            db.close()
+            return render_template("register.html", error="Username already taken.")
+
+        cursor.execute(
+            "INSERT INTO users (username, password, email, mobile_number) VALUES (%s, %s, %s, %s)",
+            (username, password, email, mobile)
+        )
+        db.commit()
+        cursor.close()
+        db.close()
+
+        return redirect("/")
+
+    return render_template("register.html")
+
+
 @app.route("/logout")
 def logout():
 
