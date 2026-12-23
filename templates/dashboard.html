@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HOBBIT Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+
+    <div class="top-bar">
+        <h1>HOBBIT</h1>
+        <div class="nav">
+            Welcome, <strong>{{ username }}</strong> &nbsp;|&nbsp;
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div>
+        <a href="/create"><button type="button">+ New Reminder</button></a>
+    </div>
+
+    <h2>My Reminders</h2>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Reminder</th>
+            <th>Frequency</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Next SMS</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>Every {{ row[3] }} {{ row[4] }}</td>
+            <td>{{ row[5].strftime('%d %b %Y %H:%M') }}</td>
+            <td>{{ row[6].strftime('%d %b %Y %H:%M') }}</td>
+            <td>{{ row[7].strftime('%d %b %Y %H:%M') }}</td>
+            <td>
+                {% if row[9] == 'Active' %}
+                <span class="status-active">Active</span>
+                {% else %}
+                <span class="status-inactive">Inactive</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="/edit/{{ row[0] }}"><button class="btn-small" type="button">Edit</button></a>
+                <form class="inline-form" method="POST" action="/delete/{{ row[0] }}">
+                    <button class="btn-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="8" style="text-align:center; color:#999;">No reminders yet. Click New Reminder to add one.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+</body>
+</html>

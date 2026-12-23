@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Reminder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Edit Reminder</h1>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Reminder Message</label>
+        <input type="text" name="details" value="{{ reminder[2] }}" maxlength="200" required>
+
+        <label>Send Every</label>
+        <input type="number" name="number" value="{{ reminder[3] }}" min="1" required>
+
+        <label>Frequency Unit</label>
+        <select name="unit" required>
+            {% for unit in ['Minutes', 'Hours', 'Days', 'Weeks', 'Months', 'Years'] %}
+            <option {% if unit == reminder[4] %}selected{% endif %}>{{ unit }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Start Date and Time</label>
+        <input type="datetime-local" name="start" value="{{ reminder[5].strftime('%Y-%m-%dT%H:%M') }}" required>
+
+        <label>End Date and Time</label>
+        <input type="datetime-local" name="end" value="{{ reminder[6].strftime('%Y-%m-%dT%H:%M') }}" required>
+
+        <button type="submit">Update Reminder</button>
+        &nbsp;
+        <a href="/dashboard">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

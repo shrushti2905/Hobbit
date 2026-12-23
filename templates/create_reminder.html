@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Reminder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>New Reminder</h1>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Reminder Message</label>
+        <input type="text" name="details" maxlength="200" placeholder="e.g. Take medicine" required>
+
+        <label>Send Every</label>
+        <input type="number" name="number" min="1" placeholder="e.g. 1" required>
+
+        <label>Frequency Unit</label>
+        <select name="unit" required>
+            <option>Minutes</option>
+            <option>Hours</option>
+            <option>Days</option>
+            <option>Weeks</option>
+            <option>Months</option>
+            <option>Years</option>
+        </select>
+
+        <label>Start Date and Time</label>
+        <input type="datetime-local" name="start" required>
+
+        <label>End Date and Time</label>
+        <input type="datetime-local" name="end" required>
+
+        <button type="submit">Save Reminder</button>
+        &nbsp;
+        <a href="/dashboard">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
