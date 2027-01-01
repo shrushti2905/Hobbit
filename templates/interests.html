@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Interests - HOBBIT</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+    {% include "_nav.html" %}
+
+    <h2>My Interests</h2>
+    <p class="hint">Tell us how much you like each kind of activity. You can change this any time.</p>
+
+    {% if message %}<p class="success">{{ message }}</p>{% endif %}
+
+    <form method="POST">
+        <div class="card-grid">
+            {% for c in categories %}
+            {% set current = levels.get(c[0], 0) %}
+            <div class="card">
+                <h3 class="card-title">{{ c[1] }}</h3>
+                <p class="card-text">{{ c[2] }}</p>
+                <div class="level-options">
+                    {% for value, label in [(0, 'Not for me'), (1, 'A little'), (2, 'Like it'), (3, 'Love it')] %}
+                    <label class="level">
+                        <input type="radio" name="level_{{ c[0] }}" value="{{ value }}" {% if current == value %}checked{% endif %}>
+                        {{ label }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <button type="submit">Save Interests</button>
+        &nbsp; <a href="/discover">Go discover activities</a>
+    </form>
+</div>
+</body>
+</html>

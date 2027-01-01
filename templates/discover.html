@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Discover - HOBBIT</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+    {% include "_nav.html" %}
+
+    <h2>What do you feel like doing?</h2>
+
+    <form method="GET" class="form-grid four">
+        <input type="hidden" name="search" value="1">
+        <div>
+            <label>I feel like...</label>
+            <select name="feel_like">
+                <option value="0">Anything</option>
+                {% for c in categories %}
+                <option value="{{ c[0] }}" {% if c[0] == feel_like %}selected{% endif %}>{{ c[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>My mood</label>
+            <select name="mood">
+                <option value="">Any mood</option>
+                {% for m in moods %}
+                <option {% if m == mood %}selected{% endif %}>{{ m }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Time I have</label>
+            <select name="minutes">
+                {% for t in time_choices %}
+                <option value="{{ t }}" {% if t == minutes %}selected{% endif %}>{{ t }} minutes</option>
+                {% endfor %}
+                {% if minutes not in time_choices %}
+                <option value="{{ minutes }}" selected>{{ minutes }} minutes</option>
+                {% endif %}
+            </select>
+        </div>
+        <div>
+            <label>Where</label>
+            <select name="location">
+                {% for l in location_options %}
+                <option {% if l == location %}selected{% endif %}>{{ l }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div><button type="submit">Show Activities</button></div>
+    </form>
+
+    <p class="hint">Have a whole day free? <a href="/plan">Plan my day</a></p>
+
+    {% if results is not none %}
+        {% if note %}<p class="hint">{{ note }}</p>{% endif %}
+
+        {% if results %}
+        <div class="card-grid">
+            {% for a in results %}
+            <div class="card">
+                <span class="badge">{{ a.category }}</span>
+                <h3 class="card-title">{{ a.name }}</h3>
+                <p class="card-text">{{ a.description }}</p>
+                <p class="meta">{{ a.minutes }} min &middot; {{ a.energy }} energy &middot; {{ a.location }}</p>
+                {% if a.reasons %}
+                <p class="why">Why: {{ a.reasons | join(', ') }}</p>
+                {% endif %}
+                <a href="/activity/{{ a.id }}">View</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">No activities fit that. Try more time or "Anything".</p>
+        {% endif %}
+    {% endif %}
+</div>
+</body>
+</html>

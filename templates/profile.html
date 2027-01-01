@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - HOBBIT</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+    {% include "_nav.html" %}
+
+    <h2>My Profile</h2>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if message %}<p class="success">{{ message }}</p>{% endif %}
+
+    <form method="POST" class="form-grid">
+        <div>
+            <label>Username</label>
+            <input type="text" value="{{ profile.username }}" disabled>
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" maxlength="100" value="{{ profile.full_name }}">
+
+            <label>Age</label>
+            <input type="number" name="age" min="5" max="120" value="{{ profile.age }}">
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ profile.email }}" required>
+
+            <label>Mobile Number</label>
+            <input type="text" name="mobile" maxlength="10" value="{{ profile.mobile }}" required>
+        </div>
+        <div>
+            <label>About Me</label>
+            <input type="text" name="bio" maxlength="300" value="{{ profile.bio }}" placeholder="e.g. Student who loves music and long walks">
+
+            <label>When are you usually free?</label>
+            <select name="preferred_time">
+                {% for t in time_options %}
+                <option {% if t == profile.preferred_time %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Indoor or outdoor?</label>
+            <select name="preferred_location">
+                {% for l in location_options %}
+                <option {% if l == profile.preferred_location %}selected{% endif %}>{{ l }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Usual free time (minutes)</label>
+            <input type="number" name="usual_free_minutes" min="5" max="720" value="{{ profile.usual_free_minutes }}">
+
+            <button type="submit">Save Profile</button>
+        </div>
+    </form>
+
+    <h2>My Hobbies</h2>
+
+    <form method="POST" action="/hobbies/add" class="inline-row">
+        <input type="text" name="hobby_name" maxlength="60" placeholder="e.g. Guitar" required>
+        <select name="skill_level">
+            {% for s in skill_options %}<option>{{ s }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn-small">+ Add Hobby</button>
+    </form>
+
+    <table>
+        <tr><th>Hobby</th><th>Skill Level</th><th>Actions</th></tr>
+        {% for h in hobbies %}
+        <tr>
+            <td>{{ h[1] }}</td>
+            <td>{{ h[2] }}</td>
+            <td>
+                <form class="inline-form" method="POST" action="/hobbies/delete/{{ h[0] }}">
+                    <button class="btn-danger" type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="empty">No hobbies added yet.</td></tr>
+        {% endfor %}
+    </table>
+
+    <p style="margin-top:20px;">Want better suggestions? <a href="/interests">Update your interests</a></p>
+</div>
+</body>
+</html>

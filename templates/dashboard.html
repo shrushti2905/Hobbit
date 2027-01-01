@@ -7,16 +7,15 @@
 <body>
 <div class="container wide">
 
-    <div class="top-bar">
-        <h1>HOBBIT</h1>
-        <div class="nav">
-            Welcome, <strong>{{ username }}</strong> &nbsp;|&nbsp;
-            <a href="/logout">Logout</a>
-        </div>
-    </div>
+    {% include "_nav.html" %}
+
+    {% if not has_interests %}
+    <p class="banner">New here? <a href="/interests">Pick your interests</a> so HOBBIT can suggest activities you will enjoy.</p>
+    {% endif %}
 
     <div>
         <a href="/create"><button type="button">+ New Reminder</button></a>
+        <a href="/discover"><button type="button" class="btn-alt">Find Something To Do</button></a>
     </div>
 
     <h2>My Reminders</h2>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plan My Day - HOBBIT</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+    {% include "_nav.html" %}
+
+    <h2>Plan My Day</h2>
+    <p class="hint">How much free time do you have in each part of the day? (minutes, leave 0 if busy)</p>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <form method="GET" class="form-grid four">
+        <input type="hidden" name="make_plan" value="1">
+        <div>
+            <label>Morning</label>
+            <input type="number" name="morning" min="0" max="360" value="{{ blocks.Morning }}">
+        </div>
+        <div>
+            <label>Afternoon</label>
+            <input type="number" name="afternoon" min="0" max="360" value="{{ blocks.Afternoon }}">
+        </div>
+        <div>
+            <label>Evening</label>
+            <input type="number" name="evening" min="0" max="360" value="{{ blocks.Evening }}">
+        </div>
+        <div>
+            <label>My mood</label>
+            <select name="mood">
+                <option value="">Any mood</option>
+                {% for m in moods %}
+                <option {% if m == mood %}selected{% endif %}>{{ m }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Where</label>
+            <select name="location">
+                {% for l in location_options %}
+                <option {% if l == location %}selected{% endif %}>{{ l }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div><button type="submit">Make My Plan</button></div>
+    </form>
+
+    {% if day_plan %}
+        {% for block in day_plan %}
+        <h3 class="part-title">{{ block.part }} &middot; {{ block.free }} min free</h3>
+        {% if block.activities %}
+        <table>
+            <tr><th>Activity</th><th>Category</th><th>Time</th><th>Energy</th><th></th></tr>
+            {% for a in block.activities %}
+            <tr>
+                <td>{{ a.name }}</td>
+                <td>{{ a.category }}</td>
+                <td>{{ a.minutes }} min</td>
+                <td>{{ a.energy }}</td>
+                <td><a href="/activity/{{ a.id }}">View</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% if block.left_over > 0 %}<p class="meta">{{ block.left_over }} min left for rest.</p>{% endif %}
+        {% else %}
+        <p class="empty">Nothing fits in {{ block.free }} minutes. Just relax!</p>
+        {% endif %}
+        {% endfor %}
+        <p><a href="{{ request.full_path }}">Shuffle plan</a></p>
+    {% endif %}
+</div>
+</body>
+</html>

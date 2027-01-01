@@ -152,3 +152,153 @@ tr:hover td {
     align-items: center;
     margin-bottom: 10px;
 }
+
+/* ===== M1 / M2 pages ===== */
+
+.nav a {
+    margin-right: 12px;
+}
+
+.success {
+    color: #1e7e34;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.hint {
+    color: #666;
+    font-size: 14px;
+}
+
+.empty {
+    text-align: center;
+    color: #999;
+}
+
+.banner {
+    background-color: #fff7e0;
+    border: 1px solid #f0d58a;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.btn-alt {
+    background-color: #2e8b57;
+}
+
+.btn-alt:hover {
+    background-color: #246e45;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 30px;
+}
+
+.form-grid.four {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    align-items: end;
+}
+
+.inline-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.inline-row input, .inline-row select {
+    width: auto;
+    margin-top: 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.card {
+    border: 1px solid #e0e6ee;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: #fafcff;
+}
+
+.card.detail {
+    max-width: 640px;
+    margin: 20px auto;
+}
+
+.card-title {
+    text-align: left;
+    color: #245a91;
+    font-weight: bold;
+    margin: 8px 0 4px;
+}
+
+.card-text {
+    font-size: 14px;
+    color: #444;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #e3edf8;
+    color: #245a91;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+.meta {
+    font-size: 13px;
+    color: #777;
+}
+
+.why {
+    font-size: 13px;
+    color: #2e8b57;
+}
+
+.level-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.level {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.level input {
+    width: auto;
+    margin: 0;
+}
+
+.part-title {
+    text-align: left;
+    color: #245a91;
+    font-weight: bold;
+    margin-top: 28px;
+}
+
+@media (max-width: 700px) {
+    .container, .wide {
+        width: auto;
+        margin: 10px;
+        padding: 20px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .top-bar {
+        flex-direction: column;
+    }
+}

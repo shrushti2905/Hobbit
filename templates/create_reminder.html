@@ -14,7 +14,7 @@
 
     <form method="POST">
         <label>Reminder Message</label>
-        <input type="text" name="details" maxlength="200" placeholder="e.g. Take medicine" required>
+        <input type="text" name="details" maxlength="200" value="{{ request.args.get('details', '') }}" placeholder="e.g. Take medicine" required>
 
         <label>Send Every</label>
         <input type="number" name="number" min="1" placeholder="e.g. 1" required>

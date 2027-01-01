@@ -1,8 +1,32 @@
-# HOBBIT - Reminder Management System
+# HOBBIT - Hobby & Activity Discovery Platform
 
-HOBBIT is a web-based reminder management system built with Python and Flask. It sends automatic SMS notifications to users when their reminders are due.
+HOBBIT helps users quickly find hobbies and activities that suit their interests, mood and free time. It is built with Python, Flask and MySQL, and can also send SMS reminders for activities.
+
+## Milestones
+
+| # | Module | Status |
+|---|--------|--------|
+| M1 | User & Interest Management | Done |
+| M2 | Interactive Activity Discovery | Done |
+| M3 | Personalized Recommendation | Planned |
+| M4 | Resource & User Engagement | Planned |
 
 ## Features
+
+### M1 - User & Interest Management
+- Profile page: name, age, bio, email, mobile
+- Preferences: preferred time of day, indoor/outdoor, usual free time
+- Interests: rate 10 activity categories (Not for me / A little / Like it / Love it)
+- Hobbies: add and remove your own hobbies with a skill level
+
+### M2 - Interactive Activity Discovery
+- Discover page: pick what you feel like doing, your mood, the time you have and indoor/outdoor
+- Shows activities that fit, best matches first, with a short "Why" for each
+- Plan My Day: enter free minutes for morning, afternoon and evening and get a full day plan
+  (high energy in the morning, calmer activities in the evening, no repeats)
+- Activity page with a "Remind me to do this" button that opens a prefilled reminder
+
+### Reminders
 
 - User registration and login
 - Create, edit and delete reminders
@@ -27,6 +51,9 @@ Hobbit/
 ├── reminders.py                - Reminder database functions
 ├── connection.py               - MySQL database connection
 ├── database.sql                - Database setup script
+├── database_m1_m2.sql          - M1 + M2 tables and activity data
+├── user_profile.py             - M1: profile, interests, hobbies
+├── activities.py               - M2: activity search and day planner
 ├── README.md
 ├── static/
 │   └── style.css               - Stylesheet
@@ -35,7 +62,13 @@ Hobbit/
     ├── register.html
     ├── dashboard.html
     ├── create_reminder.html
-    └── edit_reminder.html
+    ├── edit_reminder.html
+    ├── _nav.html               - Shared top menu
+    ├── profile.html            - M1
+    ├── interests.html          - M1
+    ├── discover.html           - M2
+    ├── plan.html               - M2
+    └── activity.html           - M2
 ```
 
 ## Setup Instructions
@@ -48,7 +81,7 @@ pip install flask mysql-connector-python requests
 
 ### 2. Setup database
 
-Open MySQL Workbench and run database.sql
+Open MySQL Workbench and run database.sql, then run database_m1_m2.sql
 
 ### 3. Add Fast2SMS API key
 
@@ -77,6 +110,13 @@ http://127.0.0.1:5000
 ```
 
 ## How It Works
+
+1. Register and log in, then pick your interests and add your hobbies
+2. Open Discover, choose your mood and free time, and get matching activities
+3. Or open Plan My Day to get activities for your whole day
+4. Click "Remind me to do this" on any activity to get an SMS reminder
+
+### Reminders
 
 1. User registers with username, password, email and mobile number
 2. User creates a reminder with message, frequency and start/end date
