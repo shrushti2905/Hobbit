@@ -2,7 +2,7 @@ CREATE DATABASE IF NOT EXISTS hobbit_db;
 USE hobbit_db;
 
 CREATE TABLE IF NOT EXISTS users (
-    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT PRIMARY KEY,
     username VARCHAR(50) NOT NULL,
     password VARCHAR(50) NOT NULL,
     email VARCHAR(100),
@@ -36,3 +36,14 @@ INSERT INTO users (user_id, username, password, email, mobile_number)
 VALUES (4, 'LV', 'LV1', 'lv@gmail.com', '8154844545');
 
 update users set mobile_number='7558631296' where user_id=1;
+
+select * from users where username='AD';
+
+update users set mobile_number='9764000630' where user_id=3;
+commit;
+
+SET FOREIGN_KEY_CHECKS=0;
+ALTER TABLE users MODIFY user_id INT NOT NULL AUTO_INCREMENT;
+SET FOREIGN_KEY_CHECKS=1;
+
+
