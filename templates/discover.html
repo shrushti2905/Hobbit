@@ -68,7 +68,7 @@
                 {% if a.reasons %}
                 <p class="why">Why: {{ a.reasons | join(', ') }}</p>
                 {% endif %}
-                <a href="/activity/{{ a.id }}?mood={{ mood }}">View</a>
+                <a href="/activity/{{ a.id }}">View</a>
             </div>
             {% endfor %}
         </div>

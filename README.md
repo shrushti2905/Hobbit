@@ -8,7 +8,7 @@ HOBBIT helps users quickly find hobbies and activities that suit their interests
 |---|--------|--------|
 | M1 | User & Interest Management | Done |
 | M2 | Interactive Activity Discovery | Done |
-| M3 | Personalized Recommendation | Done |
+| M3 | Personalized Recommendation | Planned |
 | M4 | Resource & User Engagement | Planned |
 
 ## Features
@@ -25,12 +25,6 @@ HOBBIT helps users quickly find hobbies and activities that suit their interests
 - Plan My Day: enter free minutes for morning, afternoon and evening and get a full day plan
   (high energy in the morning, calmer activities in the evening, no repeats)
 - Activity page with a "Remind me to do this" button that opens a prefilled reminder
-
-### M3 - Personalized Recommendation
-- For You page: suggestions based on interests, hobbies, mood, free time and past activity
-- Feedback on every activity: Save for later, Start now, Not for me, or I did it with a 1-5 rating
-- Learns from feedback: liked categories move up, disliked ones move down, "Not for me" is hidden
-- History page: what you did, total time, average rating and the categories you enjoy most
 
 ### Reminders
 
@@ -58,10 +52,8 @@ Hobbit/
 ├── connection.py               - MySQL database connection
 ├── database.sql                - Database setup script
 ├── database_m1_m2.sql          - M1 + M2 tables and activity data
-├── database_m3.sql             - M3 table for activity history
 ├── user_profile.py             - M1: profile, interests, hobbies
 ├── activities.py               - M2: activity search and day planner
-├── recommender.py              - M3: history, learning and recommendations
 ├── README.md
 ├── static/
 │   └── style.css               - Stylesheet
@@ -76,9 +68,7 @@ Hobbit/
     ├── interests.html          - M1
     ├── discover.html           - M2
     ├── plan.html               - M2
-    ├── activity.html           - M2 + M3 feedback buttons
-    ├── for_you.html            - M3
-    └── history.html            - M3
+    └── activity.html           - M2
 ```
 
 ## Setup Instructions
@@ -91,7 +81,7 @@ pip install flask mysql-connector-python requests
 
 ### 2. Setup database
 
-Open MySQL Workbench and run database.sql, then database_m1_m2.sql, then database_m3.sql
+Open MySQL Workbench and run database.sql, then run database_m1_m2.sql
 
 ### 3. Add Fast2SMS API key
 
@@ -124,8 +114,7 @@ http://127.0.0.1:5000
 1. Register and log in, then pick your interests and add your hobbies
 2. Open Discover, choose your mood and free time, and get matching activities
 3. Or open Plan My Day to get activities for your whole day
-4. Mark activities as saved, done or "Not for me", then open For You for better suggestions
-5. Click "Remind me to do this" on any activity to get an SMS reminder
+4. Click "Remind me to do this" on any activity to get an SMS reminder
 
 ### Reminders
 
