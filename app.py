@@ -5,6 +5,7 @@ from connection import connect_db
 from reminders import add_reminder, delete_reminder, edit_reminder
 import user_profile
 import activities
+import recommender
 
 app = Flask(__name__)
 app.secret_key = "change_this_secret_key"
@@ -435,6 +436,15 @@ def discover():
     )
 
 
+# Shown on the activity page after a feedback button is pressed (M3)
+FEEDBACK_MESSAGES = {
+    "saved": "Saved. You will see it higher in your For You list.",
+    "started": "Enjoy! Come back and mark it done when you finish.",
+    "completed": "Well done! We will use this to improve your suggestions.",
+    "skipped": "Got it. We will not suggest this one again.",
+}
+
+
 @app.route("/activity/<int:activity_id>")
 def activity_detail(activity_id):
 
@@ -445,9 +455,22 @@ def activity_detail(activity_id):
     if not activity:
         return redirect("/discover")
 
+    user_id = session["user_id"]
+    mood = request.args.get("mood", "")
+    if mood not in activities.MOODS:
+        mood = ""
+
+    # M3: remember that the user looked at this activity
+    recommender.record_view(user_id, activity_id, mood)
+    learned = recommender.learn_from_history(recommender.get_history(user_id))
+
     return render_template(
         "activity.html",
         activity=activity,
+        mood=mood,
+        status=learned["status"].get(activity_id, ""),
+        is_done=activity_id in learned["done"],
+        message=FEEDBACK_MESSAGES.get(request.args.get("done", "")),
         username=session["username"]
     )
 
@@ -496,6 +519,107 @@ def plan():
         error=error,
         username=session["username"]
     )
+
+
+# =========================================================
+# M3 - Personalized Recommendation
+# =========================================================
+
+@app.route("/for-you")
+def for_you():
+
+    if "user_id" not in session:
+        return redirect("/")
+
+    user_id = session["user_id"]
+    interest_levels, hobby_names, prof = user_context(user_id)
+
+    mood = request.args.get("mood", "")
+    location = request.args.get("location", prof["preferred_location"])
+    try:
+        minutes = int(request.args.get("minutes", prof["usual_free_minutes"]))
+    except ValueError:
+        minutes = 60
+
+    if mood not in activities.MOODS:
+        mood = ""
+    if location not in user_profile.LOCATION_OPTIONS:
+        location = "Any"
+    minutes = max(5, min(minutes, 720))
+
+    history = recommender.get_history(user_id)
+    results = recommender.recommend(
+        mood, minutes, location, interest_levels, hobby_names, history
+    )
+
+    return render_template(
+        "for_you.html",
+        moods=activities.MOODS,
+        time_choices=activities.TIME_CHOICES,
+        location_options=user_profile.LOCATION_OPTIONS,
+        mood=mood,
+        minutes=minutes,
+        location=location,
+        results=results,
+        has_interests=len(interest_levels) > 0,
+        has_history=len(history) > 0,
+        username=session["username"]
+    )
+
+
+@app.route("/activity/<int:activity_id>/feedback", methods=["POST"])
+def activity_feedback(activity_id):
+
+    if "user_id" not in session:
+        return redirect("/")
+
+    if not activities.get_activity(activity_id):
+        return redirect("/discover")
+
+    action = request.form.get("action", "")
+    mood = request.form.get("mood", "")
+    rating_text = request.form.get("rating", "")
+
+    if action not in recommender.FEEDBACK_ACTIONS:
+        return redirect("/activity/" + str(activity_id))
+    if mood not in activities.MOODS:
+        mood = ""
+
+    rating = None
+    if action == "completed" and rating_text in ["1", "2", "3", "4", "5"]:
+        rating = int(rating_text)
+
+    recommender.record_feedback(session["user_id"], activity_id, action, rating, mood)
+
+    return redirect(
+        "/activity/" + str(activity_id) + "?done=" + action + "&mood=" + mood
+    )
+
+
+@app.route("/history")
+def history():
+
+    if "user_id" not in session:
+        return redirect("/")
+
+    items = recommender.get_history(session["user_id"])
+
+    return render_template(
+        "history.html",
+        items=items,
+        insights=recommender.get_insights(items),
+        username=session["username"]
+    )
+
+
+@app.route("/history/delete/<int:interaction_id>", methods=["POST"])
+def history_delete(interaction_id):
+
+    if "user_id" not in session:
+        return redirect("/")
+
+    recommender.delete_history_item(interaction_id, session["user_id"])
+    return redirect("/history")
 
 
 if __name__ == "__main__":

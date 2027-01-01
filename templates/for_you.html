@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You - HOBBIT</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+    {% include "_nav.html" %}
+
+    <h2>Recommended For You</h2>
+
+    {% if not has_interests %}
+    <p class="banner"><a href="/interests">Pick your interests</a> to get better suggestions.</p>
+    {% elif not has_history %}
+    <p class="hint">These are based on your interests. Save, rate or hide activities and this list will learn from you.</p>
+    {% else %}
+    <p class="hint">Based on your interests and your <a href="/history">activity history</a></p>
+    {% endif %}
+
+    <form method="GET" class="form-grid four">
+        <div>
+            <label>My mood</label>
+            <select name="mood">
+                <option value="">Any mood</option>
+                {% for m in moods %}
+                <option {% if m == mood %}selected{% endif %}>{{ m }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Time I have</label>
+            <select name="minutes">
+                {% for t in time_choices %}
+                <option value="{{ t }}" {% if t == minutes %}selected{% endif %}>{{ t }} minutes</option>
+                {% endfor %}
+                {% if minutes not in time_choices %}
+                <option value="{{ minutes }}" selected>{{ minutes }} minutes</option>
+                {% endif %}
+            </select>
+        </div>
+        <div>
+            <label>Where</label>
+            <select name="location">
+                {% for l in location_options %}
+                <option {% if l == location %}selected{% endif %}>{{ l }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div><button type="submit">Update</button></div>
+    </form>
+
+    {% if results %}
+    <div class="card-grid">
+        {% for a in results %}
+        <div class="card">
+            <span class="badge">{{ a.category }}</span>
+            <h3 class="card-title">{{ a.name }}</h3>
+            <p class="card-text">{{ a.description }}</p>
+            <p class="meta">{{ a.minutes }} min &middot; {{ a.energy }} energy &middot; {{ a.location }}</p>
+            <p class="why">Why: {{ a.reasons | join(', ') if a.reasons else 'something new to try' }}</p>
+            <a href="/activity/{{ a.id }}?mood={{ mood }}">View</a>
+            <form class="inline-form" method="POST" action="/activity/{{ a.id }}/feedback">
+                <input type="hidden" name="mood" value="{{ mood }}">
+                <button type="submit" name="action" value="saved" class="btn-small">Save</button>
+                <button type="submit" name="action" value="skipped" class="btn-danger">Not for me</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Nothing fits right now. Try more time or a different place.</p>
+    {% endif %}
+</div>
+</body>
+</html>

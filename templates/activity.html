@@ -9,6 +9,8 @@
     {% include "_nav.html" %}
 
     <div class="card detail">
+        {% if message %}<p class="success">{{ message }}</p>{% endif %}
+
         <span class="badge">{{ activity.category }}</span>
         <h2>{{ activity.name }}</h2>
         <p>{{ activity.description }}</p>
@@ -20,8 +22,38 @@
             <tr><td><strong>Good for moods</strong></td><td>{{ activity.moods | join(', ') }}</td></tr>
         </table>
 
+        <h3 class="part-title">What do you think?</h3>
+
+        <form method="POST" action="/activity/{{ activity.id }}/feedback" class="feedback-row">
+            <input type="hidden" name="mood" value="{{ mood }}">
+            <button type="submit" name="action" value="saved" {% if status == 'saved' %}disabled{% endif %}>
+                {% if status == 'saved' %}Saved{% else %}Save for later{% endif %}
+            </button>
+            <button type="submit" name="action" value="started" {% if status == 'started' %}disabled{% endif %}>
+                {% if status == 'started' %}In progress{% else %}Start now{% endif %}
+            </button>
+            <button type="submit" name="action" value="skipped" class="btn-danger" {% if status == 'skipped' %}disabled{% endif %}>
+                {% if status == 'skipped' %}Hidden{% else %}Not for me{% endif %}
+            </button>
+        </form>
+
+        <form method="POST" action="/activity/{{ activity.id }}/feedback" class="feedback-row">
+            <input type="hidden" name="mood" value="{{ mood }}">
+            <select name="rating" aria-label="Rating">
+                <option value="">No rating</option>
+                <option value="5">5 - Loved it</option>
+                <option value="4">4 - Liked it</option>
+                <option value="3">3 - It was okay</option>
+                <option value="2">2 - Not great</option>
+                <option value="1">1 - Did not like it</option>
+            </select>
+            <button type="submit" name="action" value="completed" class="btn-alt">
+                {% if is_done %}I did it again{% else %}I did it{% endif %}
+            </button>
+        </form>
+
         <a href="/create?details={{ ('Time for: ' ~ activity.name) | urlencode }}"><button type="button">Remind me to do this</button></a>
-        &nbsp; <a href="javascript:history.back()">Back</a>
+        &nbsp; <a href="/for-you?mood={{ mood }}">Back to For You</a>
     </div>
 </div>
 </body>
